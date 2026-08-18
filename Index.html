@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In Page UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #d91a62;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 820px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #6a11cb 0%, #ff4e50 100%);
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 500px;
+        }
+
+        .left-panel h2 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .left-panel form {
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .left-panel input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #ffffff;
+            font-size: 14px;
+            color: #333333;
+            outline: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .left-panel input:focus {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .left-panel input::placeholder {
+            color: #888888;
+            font-weight: 400;
+        }
+
+        .forgot-link {
+            display: block;
+            text-align: right;
+            color: #ffffff;
+            font-size: 13px;
+            text-decoration: none;
+            margin-bottom: 25px;
+            transition: opacity 0.3s ease;
+        }
+
+        .forgot-link:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #ff7e5f, #feb47b);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 126, 95, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 126, 95, 0.6);
+        }
+
+        .btn-login:active {
+            transform: translateY(0px);
+        }
+
+        .signup-text {
+            margin-top: 25px;
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        .signup-text a {
+            color: #ffffff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .signup-text a:hover {
+            text-decoration: underline;
+        }
+
+        .right-panel {
+            flex: 1;
+            background: #ffffff;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 500px;
+            overflow: hidden;
+        }
+
+        .right-panel h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ff4e50;
+            letter-spacing: 1px;
+            z-index: 10;
+            margin-bottom: 5px;
+        }
+
+        .right-panel p {
+            font-size: 15px;
+            color: #666666;
+            z-index: 10;
+            font-weight: 300;
+        }
+
+        .circle-float {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .circle-float:nth-child(1) {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #6a11cb, #ff4e50);
+            top: 15%;
+            right: 15%;
+            opacity: 0.9;
+            box-shadow: 0 10px 30px rgba(106, 17, 203, 0.3);
+        }
+
+        .circle-float:nth-child(2) {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            bottom: 25%;
+            left: 10%;
+            opacity: 0.9;
+            box-shadow: 0 10px 25px rgba(255, 126, 95, 0.3);
+        }
+
+        .circle-float:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #ff4e50, #f9d423);
+            bottom: -60px;
+            right: -60px;
+            opacity: 0.8;
+        }
+
+        .circle-float:nth-child(4) {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6a11cb, #ff4e50);
+            top: 30%;
+            left: 25%;
+            opacity: 0.5;
+        }
+
+        .circle-float:nth-child(5) {
+            width: 18px;
+            height: 18px;
+            background: #ff4e50;
+            bottom: 15%;
+            right: 30%;
+            opacity: 0.4;
+        }
+
+        .circle-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 8px solid transparent;
+            border-left-color: #feb47b;
+            border-top-color: #6a11cb;
+            transform: rotate(-45deg);
+            z-index: 2;
+        }
+
+        .circle-ring:nth-child(6) {
+            width: 150px;
+            height: 150px;
+            top: 10%;
+            left: 5%;
+            opacity: 0.3;
+            border-width: 6px;
+            animation: spinRing 15s linear infinite;
+        }
+
+        .circle-ring:nth-child(7) {
+            width: 80px;
+            height: 80px;
+            bottom: 10%;
+            right: 5%;
+            opacity: 0.4;
+            border-width: 4px;
+            border-left-color: #6a11cb;
+            border-top-color: #ff4e50;
+            animation: spinRingReverse 10s linear infinite;
+        }
+
+        @keyframes spinRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes spinRingReverse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+
+        @media screen and (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                max-width: 450px;
+                margin: 20px auto;
+            }
+
+            .left-panel {
+                padding: 40px 30px;
+                min-height: auto;
+                border-radius: 20px 20px 0 0;
+            }
+
+            .right-panel {
+                padding: 40px 20px;
+                min-height: 300px;
+                border-radius: 0 0 20px 20px;
+            }
+
+            .right-panel h1 {
+                font-size: 28px;
+            }
+
+            .circle-float:nth-child(1) { width: 80px; height: 80px; top: 10%; right: 10%; }
+            .circle-float:nth-child(3) { width: 150px; height: 150px; bottom: -50px; right: -50px; }
+            .circle-ring:nth-child(6) { width: 100px; height: 100px; }
+        }
+
+        @media screen and (max-width: 480px) {
+            .left-panel { padding: 30px 20px; }
+            .left-panel h2 { font-size: 24px; }
+            .left-panel input { padding: 10px 12px; }
+            .btn-login { padding: 10px; font-size: 14px; }
+            .right-panel h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="left-panel">
+            <h2>Log in</h2>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="user name" required>
+                <input type="password" id="password" placeholder="password" required>
+                <a href="#" class="forgot-link">Forgot your password?</a>
+                <button type="submit" class="btn-login">Log in</button>
+                <div class="signup-text">
+                    Don't have an account? <a href="#">Sign Up</a>
+                </div>
+            </form>
+        </div>
+        <div class="right-panel">
+            <div class="circle-float"></div>
+            <div class="circle-float"></div>
+            <div class="circle-float"></div>
+            <div class="circle-float"></div>
+            <div class="circle-float"></div>
+            <div class="circle-ring"></div>
+            <div class="circle-ring"></div>
+            <h1>WELCOME !</h1>
+            <p>Log in to continue</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            var usernameInput = document.getElementById('username');
+            var passwordInput = document.getElementById('password');
+            var usernameValue = usernameInput.value.trim();
+            var passwordValue = passwordInput.value.trim();
+
+            if (usernameValue === '' || passwordValue === '') {
+                alert('Please fill in both username and password fields.');
+                return;
+            }
+
+            var successPopup = document.createElement('div');
+            successPopup.style.position = 'fixed';
+            successPopup.style.top = '50%';
+            successPopup.style.left = '50%';
+            successPopup.style.transform = 'translate(-50%, -50%)';
+            successPopup.style.background = 'linear-gradient(135deg, #6a11cb, #ff4e50)';
+            successPopup.style.color = '#ffffff';
+            successPopup.style.padding = '30px 50px';
+            successPopup.style.borderRadius = '16px';
+            successPopup.style.fontSize = '24px';
+            successPopup.style.fontWeight = '600';
+            successPopup.style.boxShadow = '0 15px 40px rgba(0, 0, 0, 0.3)';
+            successPopup.style.zIndex = '9999';
+            successPopup.style.fontFamily = "'Poppins', sans-serif";
+            successPopup.style.textAlign = 'center';
+            successPopup.textContent = 'Login Successful!';
+            
+            document.body.appendChild(successPopup);
+            
+            setTimeout(function() {
+                successPopup.remove();
+                usernameInput.value = '';
+                passwordInput.value = '';
+            }, 3000);
+        });
+    </script>
+
+</body>
+</html>
